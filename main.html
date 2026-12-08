@@ -910,9 +910,16 @@
 
         <!--- Wedding Date -->
         
+
+
+<!-- =====================================
+     WEDDING DATE + GOOGLE MAPS
+===================================== -->
+
 <!-- Wedding Date Start -->
 <div class="container-fluid wedding-date-bg position-relative py-5">
 
+    <!-- Ornamen Background -->
     <div class="position-absolute" style="top: -100px; right: 0;">
         <img src="tamp-bg-1.png" class="img-fluid" alt="">
     </div>
@@ -923,12 +930,13 @@
 
     <div class="container py-5 wow zoomIn" data-wow-delay="0.1s">
 
-        <div class="wedding-date text-center bg-light p-5"
-             style="border-style: double !important; border: 15px solid rgba(253, 93, 93, 0.5);">
+        <div class="wedding-date text-center bg-light p-4 p-md-5"
+             style="border-style: double !important;
+                    border: 15px solid rgba(253, 93, 93, 0.5);">
 
             <div class="wedding-date-content">
 
-                <!-- Wedding Date -->
+                <!-- Tanggal Pernikahan -->
                 <div class="d-inline-block border-end-0 border-start-0 border-secondary p-2 mb-4"
                      style="border-style: double;">
 
@@ -939,7 +947,7 @@
 
                 </div>
 
-                <!-- Wedding Title -->
+                <!-- Judul Pernikahan -->
                 <h1 class="display-4">
                     Menuju Hari Bahagia Kami
                 </h1>
@@ -979,7 +987,7 @@
 
                 </div>
 
-                <!-- Event Message -->
+                <!-- Pesan Hari Pernikahan -->
                 <div id="wedding-message"
                      class="text-primary fw-bold fs-3 mb-4"
                      style="display: none;">
@@ -988,20 +996,80 @@
 
                 </div>
 
-                
+                <!-- Garis Pemisah -->
+                <hr class="mx-auto my-4"
+                    style="width: 80px; border: 2px solid #D4AF37; opacity: 1;">
+
+                <!-- =====================================
+                     LOKASI ACARA
+                ====================================== -->
+
+                <div class="wedding-location mt-4">
+
+                    <h3 class="text-dark fw-bold mb-3">
+                        <i class="fas fa-map-marker-alt me-2"
+                           style="color: #D4AF37;"></i>
+                        Lokasi Acara
+                    </h3>
+
+                    <p class="text-dark fs-5 mb-1">
+                        Desa Tepian Budaya KM 127
+                    </p>
+
+                    <p class="text-dark fs-5 mb-1">
+                        Jl. Ahmad Yani
+                    </p>
+
+                    <p class="text-dark fs-5 mb-4">
+                        Kutai Timur, Kalimantan Timur
+                    </p>
+
+                    <!-- Google Maps -->
+                    <div class="map-container mx-auto mb-4"
+                         style="max-width: 800px;">
+
+                        <iframe
+                            src="https://www.google.com/maps?q=0.811187744140625,117.24214172363281&z=17&output=embed"
+                            width="100%"
+                            height="350"
+                            style="border: 0; border-radius: 12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+                    </div>
+
+                    <!-- Tombol Petunjuk Arah -->
+                    <a href="https://www.google.com/maps/search/Desa%20Tepian%20Budaya/@0.811187744140625,117.24214172363281,17z?hl=id"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary px-4 py-3 rounded-pill">
+
+                        <i class="fas fa-directions me-2"></i>
+                        Lihat Petunjuk Arah
+
+                    </a>
+
+                </div>
 
             </div>
 
-            <!-- Decorative Images -->
+            <!-- Ornamen Kanan -->
             <div class="position-absolute"
-                 style="top: 15%; right: -30px; transform: rotate(320deg); opacity: 0.5; z-index: 1;">
+                 style="top: 15%; right: -30px;
+                        transform: rotate(320deg);
+                        opacity: 0.5; z-index: 1;">
 
                 <img src="attendance-bg.png" class="img-fluid" alt="">
 
             </div>
 
+            <!-- Ornamen Kiri -->
             <div class="position-absolute"
-                 style="top: 15%; left: -10px; transform: rotate(-320deg); opacity: 0.5; z-index: 1;">
+                 style="top: 15%; left: -10px;
+                        transform: rotate(-320deg);
+                        opacity: 0.5; z-index: 1;">
 
                 <img src="attendance-bg.png" class="img-fluid" alt="">
 
@@ -1011,6 +1079,81 @@
     </div>
 </div>
 <!-- Wedding Date End -->
+
+
+<!-- =====================================
+     WEDDING COUNTDOWN JAVASCRIPT
+===================================== -->
+
+<script>
+
+    // Tanggal pernikahan: 12 Desember 2026 pukul 08.00 WITA
+    const weddingDate = new Date("2026-12-12T08:00:00+08:00").getTime();
+
+    // Fungsi hitung mundur
+    function updateWeddingCountdown() {
+
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const countdown = document.getElementById("wedding-countdown");
+        const message = document.getElementById("wedding-message");
+
+        // Jika tanggal pernikahan sudah tiba
+        if (distance <= 0) {
+
+            document.getElementById("days").innerHTML = "00";
+            document.getElementById("hours").innerHTML = "00";
+            document.getElementById("minutes").innerHTML = "00";
+            document.getElementById("seconds").innerHTML = "00";
+
+            countdown.style.display = "none";
+            message.style.display = "block";
+
+            clearInterval(countdownInterval);
+
+            return;
+        }
+
+        // Menghitung waktu
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+        const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+
+        const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) / (1000 * 60)
+        );
+
+        const seconds = Math.floor(
+            (distance % (1000 * 60)) / 1000
+        );
+
+        // Menampilkan hasil
+        document.getElementById("days").innerHTML =
+            String(days).padStart(2, "0");
+
+        document.getElementById("hours").innerHTML =
+            String(hours).padStart(2, "0");
+
+        document.getElementById("minutes").innerHTML =
+            String(minutes).padStart(2, "0");
+
+        document.getElementById("seconds").innerHTML =
+            String(seconds).padStart(2, "0");
+
+    }
+
+    // Jalankan countdown
+    updateWeddingCountdown();
+
+    // Perbarui setiap detik
+    const countdownInterval = setInterval(updateWeddingCountdown, 1000);
+
+</script>
+
+
 
 
 <!-- Wedding Countdown JavaScript -->
